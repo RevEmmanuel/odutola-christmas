@@ -65,7 +65,7 @@ export default function Nav() {
 
           <div className="flex items-center gap-3">
             <a href="#rsvp" className="hidden border border-gold/50 px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-gold-bright transition-colors hover:bg-gold hover:text-night md:inline-block">
-              RSVP by Nov 25
+              RSVP by {site.rsvp.shortDeadline}
             </a>
             <button
               type="button"

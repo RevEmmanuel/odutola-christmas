@@ -62,6 +62,7 @@ export interface SiteConfig {
     googleFormUrl: string;
     deadline: string;
     displayDeadline: string;
+    shortDeadline: string;
     forceClosed: boolean;
     closedMessage: string;
   };

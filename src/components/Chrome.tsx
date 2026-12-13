@@ -36,7 +36,7 @@ export function FloatingRsvp() {
           className="btn-gold fixed bottom-5 right-5 z-40 !px-5 !py-3.5 md:bottom-8 md:right-8"
         >
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-burgundy opacity-60 [animation-duration:2.5s]" /><span className="relative inline-flex h-2 w-2 rounded-full bg-burgundy" /></span>
-          {hasForm ? "RSVP" : "RSVP Info"} <span className="hidden normal-case tracking-normal sm:inline">· by Nov 25</span>
+          {hasForm ? "RSVP" : "RSVP Info"} <span className="hidden normal-case tracking-normal sm:inline">· by {site.rsvp.shortDeadline}</span>
         </motion.a>
       )}
     </AnimatePresence>

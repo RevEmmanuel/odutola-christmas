@@ -35,7 +35,7 @@ Everything is in **`src/config/site.ts`**. No component hardcodes event content.
 ### RSVP behaviour
 - Every "Confirm your attendance" button opens the Google Form in a new tab. The site never collects or stores personal information.
 - Until `googleFormUrl` is set, the buttons show a disabled "link coming soon" state, so no link is ever broken.
-- After **25 Nov 2026, 23:59 WAT**, every RSVP button, the floating pill and the RSVP countdown switch to the closed message automatically.
+- After **18 Dec 2026, 23:59 WAT**, every RSVP button, the floating pill and the RSVP countdown switch to the closed message automatically.
 
 ## Photos: why not embed Google Drive directly?
 

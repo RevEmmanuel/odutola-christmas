@@ -60,9 +60,11 @@ export const site: SiteConfig = {
 
   rsvp: {
     /** ← PASTE THE GOOGLE FORM LINK HERE. Until set, buttons show "link coming soon". */
-    googleFormUrl: "",
-    deadline: "2026-11-25T23:59:59+01:00",
-    displayDeadline: "November 25, 2026",
+    googleFormUrl: "https://bit.ly/4jmrmz9",
+    deadline: "2026-12-18T23:59:59+01:00",
+    displayDeadline: "December 18, 2026",
+    /** Short form for the nav button and floating RSVP pill. */
+    shortDeadline: "Dec 18",
     /** Set to true to close RSVPs manually before the deadline. Closes automatically after it. */
     forceClosed: false,
     closedMessage: "RSVPs are now closed. We look forward to celebrating with everyone!",
@@ -137,9 +139,14 @@ export const site: SiteConfig = {
    * `poster` is an optional still image path.
    */
   films: [
-    { title: "Feature Montage", year: "", duration: "", feature: true },
-    { title: "Montage II", year: "", duration: "" },
-    { title: "Montage III", year: "", duration: "" },
+    // Google Drive files in "Christmas Videos - Final", shared "Anyone with the link".
+    { title: "Odutola Christmas Mix I", year: "Highlights", driveId: "1Y8_BTfD7JMY9hZLwj7MH25O9qIsq1hQR", feature: true },
+    { title: "Throwbacks and 2018", year: "2018", driveId: "12XtzAtKbqHXOGXprooRNncPDfo8WBQD1" },
+    { title: "Christmas 2019", year: "2019", driveId: "1cAJIXHUpdAwFnWqdu_7JKhZrOKbOGBc8" },
+    { title: "Christmas 2022 to 2024", year: "2022 – 2024", driveId: "1f5T-bX84C1zMfp32-yb1bdd_WxBU8otd" },
+    { title: "Christmas 2025", year: "2025", driveId: "1Tq66YhqBSWeymgwab301uwVASMIXwTiC" },
+    { title: "Odutola Christmas Mix II", year: "Highlights", driveId: "1Jx0rOhgLZkXyZk2vVnwP5MuE6Do5RDr9" },
+    { title: "Odutola Christmas Mix III", year: "Highlights", driveId: "1yqcv2fZ4k0VrRDDzLW_QQOSTiCGq1JdC" },
   ],
 
   /** MENU — categories are set; items stay empty until the menu is confirmed. */

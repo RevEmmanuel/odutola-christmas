@@ -5,6 +5,7 @@ import { useState } from "react";
 import { site } from "@/config/site";
 import type { Film } from "@/config/types";
 import { Reveal, SectionMark, SplitHeadline } from "./primitives";
+import { drivePhoto } from "@/lib/site-state";
 
 const hasSource = (f: Film) => Boolean(f.src || f.youtubeId || f.driveId);
 
@@ -21,7 +22,9 @@ function Player({ film }: { film: Film }) {
 function FilmFrame({ film, index, large = false }: { film: Film; index: number; large?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const ready = hasSource(film);
-  const poster = film.poster || (film.youtubeId ? `https://i.ytimg.com/vi/${film.youtubeId}/maxresdefault.jpg` : undefined);
+  const poster =
+    film.poster ||
+    (film.youtubeId ? `https://i.ytimg.com/vi/${film.youtubeId}/maxresdefault.jpg` : film.driveId ? drivePhoto(film.driveId) : undefined);
 
   return (
     <figure className="group">
