@@ -75,13 +75,9 @@ export default function Rsvp() {
                 <dt className="eyebrow text-gold/80">Celebration</dt>
                 <dd className="mt-1 font-serif text-2xl italic text-ivory">{site.event.displayDates}</dd>
               </div>
-              <div>
+              <div className="col-span-2">
                 <dt className="eyebrow text-gold/80">Venue</dt>
                 <dd className="mt-1 text-ivory/80">{tba([info.venue, info.city].filter(Boolean).join(", "))}</dd>
-              </div>
-              <div>
-                <dt className="eyebrow text-gold/80">Dress Code</dt>
-                <dd className="mt-1 text-ivory/80">{tba(info.dressCode)}</dd>
               </div>
               <div className="col-span-2">
                 <dt className="eyebrow text-gold/80">Enquiries</dt>

@@ -75,8 +75,8 @@ export const site: SiteConfig = {
     venue: "Onibudo House",
     city: "Ijebu-Ode",
     dressCode: "",
-    contactName: "",
-    contactPhone: "",
+    contactName: "Mr. Ayoola",
+    contactPhone: "0803 482 0020",
     contactEmail: "",
   },
 
@@ -225,7 +225,7 @@ export const site: SiteConfig = {
         { time: "3:00 PM", title: "Family website presentation", kind: "Banqueting hall reception", note: "The family history and photographs, and how relatives can contribute." },
         { time: "3:25 PM", title: "Family games", kind: "Banqueting hall", note: "A “Who’s in the photo?” round, then a quiz in mixed-generation teams." },
         { time: "4:45 PM", title: "Tea and a break", kind: "Banqueting hall", note: "Cards and board games, or time to rest and change." },
-        { time: "From 6:00 PM", title: "Christmas Day BBQ & Grills", kind: "Lawn by the banqueting hall", note: "Welcome drinks and music, then BBQ and grills after dark, with fireworks. Till late." },
+        { time: "From 6:00 PM", title: "Christmas Day BBQ & Grills", kind: "Lawn by the banqueting hall", note: "Welcome drinks and music, then BBQ and grills after dark, with fireworks. Till late. Maximum of 2 guests per person: send your guests' names to Mr. Ayoola by 12 noon on Thursday 24 December. Guests not on the list will not be admitted." },
       ],
     },
     {
