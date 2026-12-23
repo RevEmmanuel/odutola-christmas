@@ -7,6 +7,9 @@ import Hero from "@/components/Hero";
 import { IntroProvider } from "@/components/Intro";
 import Memories from "@/components/Memories";
 import Nav from "@/components/Nav";
+import NowNext from "@/components/NowNext";
+import DayGreeting from "@/components/DayGreeting";
+import Snow from "@/components/Snow";
 import Programme from "@/components/Programme";
 import Rsvp from "@/components/Rsvp";
 import { About, CountdownSection, Motto } from "@/components/Story";
@@ -18,6 +21,7 @@ export default function Home() {
         <Nav />
         <main id="main">
           <Hero />
+          <NowNext />
           <CountdownSection />
           <About />
           <Motto />
@@ -31,6 +35,8 @@ export default function Home() {
         <Footer />
         <FloatingRsvp />
         <MusicToggle />
+        <Snow />
+        <DayGreeting />
       </IntroProvider>
     </MotionConfig>
   );

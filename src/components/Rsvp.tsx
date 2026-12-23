@@ -79,6 +79,18 @@ export default function Rsvp() {
                 <dt className="eyebrow text-gold/80">Venue</dt>
                 <dd className="mt-1 text-ivory/80">{tba([info.venue, info.city].filter(Boolean).join(", "))}</dd>
               </div>
+              {info.directions.length > 0 && (
+                <div className="col-span-2">
+                  <dt className="eyebrow text-gold/80">Directions</dt>
+                  <dd className="mt-2 flex flex-col gap-2">
+                    {info.directions.map((d) => (
+                      <a key={d.url} href={d.url} target="_blank" rel="noopener noreferrer" className="text-gold-bright underline-offset-4 hover:underline">
+                        {d.name} on Google Maps
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              )}
               <div className="col-span-2">
                 <dt className="eyebrow text-gold/80">Enquiries</dt>
                 <dd className="mt-1 text-ivory/80">{tba(contact)}</dd>

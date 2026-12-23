@@ -34,6 +34,8 @@ export interface MenuItem {
 
 export interface ProgrammeItem {
   time?: string;
+  /** 24-hour start time in Lagos time, e.g. "13:30". Drives the Now & Next section. */
+  at?: string;
   title: string;
   kind?: string;
   note?: string;
@@ -42,6 +44,8 @@ export interface ProgrammeItem {
 export interface ProgrammeDay {
   day: string;
   date: string;
+  /** Calendar date, e.g. "2026-12-24". */
+  iso: string;
   weekday: string;
   name: string;
   line: string;
@@ -73,8 +77,13 @@ export interface SiteConfig {
     contactName: string;
     contactPhone: string;
     contactEmail: string;
+    directions: { name: string; url: string }[];
   };
   shareAlbum: { url: string; qr: string; title: string; line: string };
+  /** Full-screen greetings on given Lagos dates (YYYY-MM-DD). */
+  greetings: { date: string; eyebrow: string; title: string; message: string }[];
+  /** Falling snow across the whole site. */
+  snow: boolean;
   memories: MemoryYear[];
   films: Film[];
   menu: { status: string; categories: { name: string; items: MenuItem[] }[] };

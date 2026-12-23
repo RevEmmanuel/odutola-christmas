@@ -78,6 +78,10 @@ export const site: SiteConfig = {
     contactName: "Mr. Ayoola",
     contactPhone: "0803 482 0020",
     contactEmail: "",
+    directions: [
+      { name: "Onibudo House", url: "https://maps.app.goo.gl/X5mK1PGPt3xpHMTj9" },
+      { name: "Adeola Odutola Anglican Church", url: "https://maps.app.goo.gl/5vRkPmQ5hvqyCxM59" },
+    ],
   },
 
   /**
@@ -88,6 +92,22 @@ export const site: SiteConfig = {
    * Leave `src` and `driveId` empty to show a clearly-labelled placeholder frame.
    * `shape` controls the frame in the editorial grid: "tall" | "wide" | "square".
    */
+  greetings: [
+    {
+      date: "2026-12-24",
+      eyebrow: "Christmas Eve · Day One",
+      title: "It's D-Day!",
+      message: "The wait is over. We're so excited to have you, and we're looking forward to seeing everyone at Onibudo House. Welcome home.",
+    },
+    {
+      date: "2026-12-25",
+      eyebrow: "Christmas Day · Day Two",
+      title: "Merry Christmas!",
+      message: "Merry Christmas from the family of Chief Dr. Timothy Adeola Odutola. May your day be full of joy, good food and the people you love.",
+    },
+  ],
+  snow: true,
+
   /** Shared Google Photos album where guests add their own photos and videos. Leave url empty to hide the block. */
   shareAlbum: {
     url: "https://photos.app.goo.gl/UXNc6hyVh7YNQmtw9",
@@ -216,59 +236,62 @@ export const site: SiteConfig = {
 
   /**
    * PROGRAMME — add items like:
-   *   { time: "6:00 PM", title: "Carol Night", kind: "Entertainment", note: "" }
+   *   { time: "6:00 PM", at: "18:00", title: "Carol Night", kind: "Entertainment", note: "" }
    * While `items` is empty, each day shows its placeholder slots.
    */
   programme: [
     {
       day: "01",
       date: "December 24",
+      iso: "2026-12-24",
       weekday: "Thursday",
       name: "Christmas Eve",
       line: "The gathering begins.",
       items: [
-        { time: "From 1:30 PM", title: "Light lunch", kind: "Main house dining room" },
-        { time: "4:00 PM", title: "Arrival and family catch-up", kind: "Main house dining room", note: "Drinks and light refreshments while everyone settles in and greets family." },
-        { time: "5:30 PM", title: "Family photos and getting ready", kind: "Main house veranda", note: "The group photo is taken while everyone is together." },
-        { time: "6:00 PM", title: "Grace and Christmas readings", kind: "Main house veranda", note: "Luke 2:1–7 and Luke 2:8–14." },
-        { time: "6:10 PM", title: "Christmas Eve dinner", kind: "Main house veranda" },
-        { time: "7:10 PM", title: "Christmas Eve carols and music", kind: "Main house veranda", note: "O Come, All Ye Faithful · Ding Dong! Merrily on High · Away in a Manger · Long Time Ago · Joy to the World · Silent Night. Carol booklets are provided." },
-        { time: "7:40 PM", title: "Dessert and tea", kind: "Veranda or dining room" },
-        { time: "8:15 PM", title: "Family Christmas film: Angela’s Christmas", kind: "Banqueting hall reception", note: "Served with snacks and popcorn." },
-        { time: "From 8:45 PM", title: "Family time", kind: "Banqueting hall reception", note: "Children head to bed as they get tired." },
+        { time: "From 1:30 PM", at: "13:30", title: "Light lunch", kind: "Main house dining room" },
+        { time: "4:00 PM", at: "16:00", title: "Arrival and family catch-up", kind: "Main house dining room", note: "Drinks and light refreshments while everyone settles in and greets family." },
+        { time: "5:30 PM", at: "17:30", title: "Family photos and getting ready", kind: "Main house veranda", note: "The group photo is taken while everyone is together." },
+        { time: "6:00 PM", at: "18:00", title: "Grace and Christmas readings", kind: "Main house veranda", note: "Luke 2:1–7 and Luke 2:8–14." },
+        { time: "6:10 PM", at: "18:10", title: "Christmas Eve dinner", kind: "Main house veranda" },
+        { time: "7:10 PM", at: "19:10", title: "Christmas Eve carols and music", kind: "Main house veranda", note: "O Come, All Ye Faithful · Ding Dong! Merrily on High · Away in a Manger · Long Time Ago · Joy to the World · Silent Night. Carol booklets are provided." },
+        { time: "7:40 PM", at: "19:40", title: "Dessert and tea", kind: "Veranda or dining room" },
+        { time: "8:15 PM", at: "20:15", title: "Family Christmas film: Angela’s Christmas", kind: "Banqueting hall reception", note: "Served with snacks and popcorn." },
+        { time: "From 8:45 PM", at: "20:45", title: "Family time", kind: "Banqueting hall reception", note: "Children head to bed as they get tired." },
       ],
     },
     {
       day: "02",
       date: "December 25",
+      iso: "2026-12-25",
       weekday: "Friday",
       name: "Christmas Day",
       line: "The heart of the celebration.",
       items: [
-        { time: "8:00 AM", title: "Family breakfast", kind: "Banqueting hall" },
-        { time: "9:40 AM", title: "Cars leave for church", kind: "Onibudo House", note: "The cars set off together." },
-        { time: "10:00 AM", title: "Christmas service", kind: "Adeola Odutola Anglican Church", note: "Please arrive by 9:45 AM to be seated." },
-        { time: "12:00 PM", title: "Family photographs", kind: "Outside the church", note: "The full family photo first, then photos by generation and household." },
-        { time: "After photos", title: "Prayers at Papa’s graveside", kind: "Church grounds", note: "A short prayer and a moment of remembrance before heading home." },
-        { time: "1:30 PM", title: "Christmas lunch", kind: "Banqueting hall", note: "We begin with grace." },
-        { time: "3:00 PM", title: "Family website presentation", kind: "Banqueting hall reception", note: "The family history and photographs, and how relatives can contribute." },
-        { time: "3:25 PM", title: "Family games", kind: "Banqueting hall", note: "A “Who’s in the photo?” round, then a quiz in mixed-generation teams." },
-        { time: "4:45 PM", title: "Tea and a break", kind: "Banqueting hall", note: "Cards and board games, or time to rest and change." },
-        { time: "From 6:00 PM", title: "Christmas Day BBQ & Grills", kind: "Lawn by the banqueting hall", note: "Welcome drinks and music, then BBQ and grills after dark, with fireworks. Till late. Maximum of 2 guests per person: send your guests' names to Mr. Ayoola by 12 noon on Thursday 24 December. Guests not on the list will not be admitted." },
+        { time: "8:00 AM", at: "08:00", title: "Family breakfast", kind: "Banqueting hall" },
+        { time: "9:40 AM", at: "09:40", title: "Cars leave for church", kind: "Onibudo House", note: "The cars set off together." },
+        { time: "10:00 AM", at: "10:00", title: "Christmas service", kind: "Adeola Odutola Anglican Church", note: "Please arrive by 9:45 AM to be seated." },
+        { time: "12:00 PM", at: "12:00", title: "Family photographs", kind: "Outside the church", note: "The full family photo first, then photos by generation and household." },
+        { time: "After photos", at: "12:30", title: "Prayers at Papa’s graveside", kind: "Church grounds", note: "A short prayer and a moment of remembrance before heading home." },
+        { time: "1:30 PM", at: "13:30", title: "Christmas lunch", kind: "Banqueting hall", note: "We begin with grace." },
+        { time: "3:00 PM", at: "15:00", title: "Family website presentation", kind: "Banqueting hall reception", note: "The family history and photographs, and how relatives can contribute." },
+        { time: "3:25 PM", at: "15:25", title: "Family games", kind: "Banqueting hall", note: "A “Who’s in the photo?” round, then a quiz in mixed-generation teams." },
+        { time: "4:45 PM", at: "16:45", title: "Tea and a break", kind: "Banqueting hall", note: "Cards and board games, or time to rest and change." },
+        { time: "From 6:00 PM", at: "18:00", title: "Christmas Day BBQ & Grills", kind: "Lawn by the banqueting hall", note: "Welcome drinks and music, then BBQ and grills after dark, with fireworks. Till late. Maximum of 2 guests per person: send your guests' names to Mr. Ayoola by 12 noon on Thursday 24 December. Guests not on the list will not be admitted." },
       ],
     },
     {
       day: "03",
       date: "December 26",
+      iso: "2026-12-26",
       weekday: "Saturday",
       name: "Boxing Day",
       line: "One more day together.",
       items: [
-        { time: "8:30 AM", title: "Family breakfast", kind: "Banqueting hall" },
-        { time: "9:30 AM", title: "Tea and coffee", kind: "Banqueting hall reception" },
-        { time: "9:45 AM", title: "Unveiling of the Family Charter Project", kind: "Banqueting hall reception", note: "Why the project is starting, what the charter could cover and how each generation can contribute." },
-        { time: "10:30 AM", title: "Pack up and say goodbyes", kind: "Onibudo House" },
-        { time: "11:15 AM", title: "Departures", kind: "Onibudo House", note: "Departures before lunch." },
+        { time: "8:30 AM", at: "08:30", title: "Family breakfast", kind: "Banqueting hall" },
+        { time: "9:30 AM", at: "09:30", title: "Tea and coffee", kind: "Banqueting hall reception" },
+        { time: "9:45 AM", at: "09:45", title: "Unveiling of the Family Charter Project", kind: "Banqueting hall reception", note: "Why the project is starting, what the charter could cover and how each generation can contribute." },
+        { time: "10:30 AM", at: "10:30", title: "Pack up and say goodbyes", kind: "Onibudo House" },
+        { time: "11:15 AM", at: "11:15", title: "Departures", kind: "Onibudo House", note: "Departures before lunch." },
       ],
     },
   ],

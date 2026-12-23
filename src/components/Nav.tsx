@@ -8,6 +8,7 @@ import { site } from "@/config/site";
 import RsvpButton from "./RsvpButton";
 
 export const navLinks = [
+  { href: "#now", label: "Now & Next" },
   { href: "#celebration", label: "The Celebration" },
   { href: "#programme", label: "Three Days" },
   { href: "#memories", label: "Memories" },
