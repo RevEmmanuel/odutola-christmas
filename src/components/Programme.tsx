@@ -30,7 +30,7 @@ export default function Programme() {
           </Reveal>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 lg:h-[640px] lg:flex-row">
+        <div className="mt-16 flex flex-col gap-4 lg:min-h-[640px] lg:flex-row lg:items-stretch">
           {site.programme.map((d, i) => {
             const t = tones[i % tones.length];
             const isActive = active === i;
