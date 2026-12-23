@@ -19,7 +19,9 @@ export default function Feast() {
           <SplitHeadline as="h2" text="A feast worth looking forward to." className="mt-8 font-display text-[clamp(2.4rem,5vw,4.8rem)] uppercase leading-[0.95] tracking-[-0.02em] text-ivory" />
           <Reveal delay={0.2}>
             <p className="mt-8 max-w-sm text-ivory/65">
-              Food has always been at the heart of our Christmas table. The official menu is being prepared with care, and every dish will be revealed here.
+              {anyItems
+                ? "Food has always been at the heart of our Christmas table. Here is what the kitchen has planned for all three days."
+                : "Food has always been at the heart of our Christmas table. The official menu is being prepared with care, and every dish will be revealed here."}
             </p>
           </Reveal>
         </div>

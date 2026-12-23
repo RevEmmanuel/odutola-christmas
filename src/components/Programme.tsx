@@ -23,7 +23,9 @@ export default function Programme() {
           </div>
           <Reveal className="max-w-sm">
             <p className="text-ivory/65">
-              Each day carries its own spirit. The full programme is being finalised by the planning committee and will appear here as soon as it is confirmed.
+              {site.programme.some((d) => d.items.length > 0)
+                ? "Each day carries its own spirit. All times are Lagos time and may shift a little on the day."
+                : "Each day carries its own spirit. The full programme is being finalised by the planning committee and will appear here as soon as it is confirmed."}
             </p>
           </Reveal>
         </div>
