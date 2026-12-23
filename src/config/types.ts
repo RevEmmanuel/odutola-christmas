@@ -74,6 +74,7 @@ export interface SiteConfig {
     contactPhone: string;
     contactEmail: string;
   };
+  shareAlbum: { url: string; qr: string; title: string; line: string };
   memories: MemoryYear[];
   films: Film[];
   menu: { status: string; categories: { name: string; items: MenuItem[] }[] };

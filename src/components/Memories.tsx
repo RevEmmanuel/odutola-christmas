@@ -113,6 +113,30 @@ export default function Memories() {
             })}
           </motion.ul>
         </AnimatePresence>
+
+        {site.shareAlbum.url && (
+          <Reveal className="mt-20">
+            <div className="grid items-center gap-10 border border-gold-deep/40 bg-cream p-8 md:grid-cols-[1fr_auto] md:p-12">
+              <div>
+                <p className="eyebrow text-burgundy">Scan · Upload · Relive the moments</p>
+                <h3 className="mt-4 font-display text-[clamp(1.8rem,4vw,3.2rem)] uppercase leading-[0.95] tracking-[-0.02em] text-ink">{site.shareAlbum.title}</h3>
+                <p className="mt-4 max-w-xl text-ink/70">{site.shareAlbum.line}</p>
+                <a
+                  href={site.shareAlbum.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center gap-3 bg-burgundy px-6 py-4 text-sm uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-ink"
+                >
+                  <ImageIcon className="h-4 w-4" aria-hidden /> Share your photos &amp; videos
+                </a>
+              </div>
+              <figure className="hidden text-center md:block">
+                <Image src={site.shareAlbum.qr} alt="QR code for the shared Christmas photo album" width={204} height={204} className="mx-auto h-auto w-44 border border-gold-deep/40 bg-white p-2" />
+                <figcaption className="eyebrow mt-3 text-[0.6rem] text-ink/60">Scan with your phone</figcaption>
+              </figure>
+            </div>
+          </Reveal>
+        )}
       </div>
 
       <Lightbox photos={realPhotos} index={lightbox} onClose={() => setLightbox(null)} onIndex={setLightbox} year={current.year} />

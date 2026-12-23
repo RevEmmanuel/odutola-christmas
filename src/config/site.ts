@@ -88,6 +88,14 @@ export const site: SiteConfig = {
    * Leave `src` and `driveId` empty to show a clearly-labelled placeholder frame.
    * `shape` controls the frame in the editorial grid: "tall" | "wide" | "square".
    */
+  /** Shared Google Photos album where guests add their own photos and videos. Leave url empty to hide the block. */
+  shareAlbum: {
+    url: "https://photos.app.goo.gl/UXNc6hyVh7YNQmtw9",
+    qr: "/brand/share-album-qr.png",
+    title: "Help us keep the memories",
+    line: "Add the photos and videos you take during our Christmas celebration to our shared Google Photos album.",
+  },
+
   memories: [
     {
       year: "2024",
