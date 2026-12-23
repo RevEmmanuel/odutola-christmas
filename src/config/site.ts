@@ -103,6 +103,7 @@ export const site: SiteConfig = {
       date: "2026-12-25",
       eyebrow: "Christmas Day · Day Two",
       title: "Merry Christmas!",
+      party: true,
       message: "Merry Christmas from the family of Chief Dr. Timothy Adeola Odutola. May your day be full of joy, good food and the people you love.",
     },
   ],

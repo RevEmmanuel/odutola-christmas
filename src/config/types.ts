@@ -81,7 +81,7 @@ export interface SiteConfig {
   };
   shareAlbum: { url: string; qr: string; title: string; line: string };
   /** Full-screen greetings on given Lagos dates (YYYY-MM-DD). */
-  greetings: { date: string; eyebrow: string; title: string; message: string }[];
+  greetings: { date: string; eyebrow: string; title: string; message: string; party?: boolean }[];
   /** Falling snow across the whole site. */
   snow: boolean;
   memories: MemoryYear[];
