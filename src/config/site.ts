@@ -178,6 +178,15 @@ export const site: SiteConfig = {
         { driveId: "10l3Ar9Yj43zdLTIJd-w0C1GkoFFDB562", alt: "Two women in gele outside church", shape: "square" },
       ],
     },
+    {
+      year: "Album",
+      title: "From the family album",
+      note: "Treasured photos shared by the family.",
+      photos: [
+        { src: "/memories/family/family-throwback.jpg", alt: "A throwback family photo in matching outfits on the lawn", shape: "wide" },
+        { src: "/memories/family/couple-lilac-gele.jpg", alt: "A couple smiling outside, she in a lilac gele", shape: "wide" },
+      ],
+    },
   ],
 
   /**
