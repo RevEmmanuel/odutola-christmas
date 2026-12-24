@@ -64,7 +64,7 @@ export default function Films() {
   const feature = site.films.find((f) => f.feature) ?? site.films[0];
   const rest = site.films.filter((f) => f !== feature);
   return (
-    <section id="films" className="grain relative overflow-hidden bg-black py-24 md:py-36" aria-labelledby="films-title">
+    <section id="films" className="grain relative overflow-hidden bg-black py-16 md:py-36" aria-labelledby="films-title">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(106,21,40,.35),transparent_60%)]" />
       <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="text-center">
@@ -75,12 +75,12 @@ export default function Films() {
         </div>
 
         {feature && (
-          <Reveal className="mx-auto mt-16 max-w-6xl md:mt-24">
+          <Reveal className="mx-auto mt-10 max-w-6xl md:mt-24">
             <FilmFrame film={feature} index={site.films.indexOf(feature)} large />
           </Reveal>
         )}
         {rest.length > 0 && (
-          <div className="mx-auto mt-10 grid max-w-6xl gap-8 md:grid-cols-2">
+          <div className="mx-auto mt-8 grid max-w-6xl gap-6 md:mt-10 md:gap-8 md:grid-cols-2">
             {rest.map((f, i) => (
               <Reveal key={i} delay={i * 0.1}><FilmFrame film={f} index={site.films.indexOf(f)} /></Reveal>
             ))}

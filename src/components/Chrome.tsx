@@ -58,7 +58,7 @@ export function MusicToggle() {
       <audio ref={ref} src={site.music.src} loop preload="none" />
       <button
         type="button" onClick={toggle} aria-pressed={on}
-        className="glass fixed bottom-5 left-5 z-40 flex h-12 items-center gap-3 px-4 text-gold-bright md:bottom-8 md:left-8"
+        className="glass fixed bottom-24 left-5 z-40 flex h-12 items-center gap-3 px-4 text-gold-bright md:bottom-8 md:left-8"
         aria-label={on ? "Pause Christmas music" : "Play Christmas music"}
       >
         {on ? <Music2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -111,7 +111,7 @@ export function Footer() {
       <p aria-hidden className="select-none whitespace-nowrap text-center font-display text-[19vw] uppercase leading-[0.8] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(201,164,92,.28)]">
         Odutola
       </p>
-      <div className="mx-auto flex max-w-[1600px] flex-wrap justify-between gap-3 px-5 py-6 text-xs text-ivory/40 md:px-10">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap justify-between gap-3 px-5 pb-24 pt-6 text-xs text-ivory/40 md:px-10 md:pb-6">
         <span>© 2026 {site.host}</span>
         <span>Odutola Christmas MMXXVI</span>
       </div>

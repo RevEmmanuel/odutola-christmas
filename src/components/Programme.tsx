@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/config/site";
+import { lagosDate } from "@/lib/schedule";
 import { Reveal, SectionMark, SplitHeadline } from "./primitives";
 
 const tones = [
@@ -13,8 +14,15 @@ const tones = [
 
 export default function Programme() {
   const [active, setActive] = useState(1);
+  // On phones only one day shows at a time; open on today's day during the celebration.
+  const [phoneDay, setPhoneDay] = useState(0);
+  useEffect(() => {
+    const today = lagosDate(Date.now());
+    const i = site.programme.findIndex((d) => d.iso === today);
+    if (i >= 0) setPhoneDay(i);
+  }, []);
   return (
-    <section id="programme" className="grain relative overflow-hidden bg-night py-24 md:py-36" aria-labelledby="programme-title">
+    <section id="programme" className="grain relative overflow-hidden bg-night py-16 md:py-36" aria-labelledby="programme-title">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -30,7 +38,21 @@ export default function Programme() {
           </Reveal>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 lg:min-h-[640px] lg:flex-row lg:items-stretch">
+        {/* Day picker, phones and tablets only */}
+        <div role="tablist" aria-label="Choose a day" className="sticky top-16 z-20 -mx-5 mt-10 flex gap-2 bg-night/90 px-5 py-3 backdrop-blur md:top-20 lg:hidden">
+          {site.programme.map((d, i) => (
+            <button
+              key={d.day} type="button" role="tab" aria-selected={phoneDay === i}
+              onClick={() => setPhoneDay(i)}
+              className={`flex-1 border px-2 py-2.5 text-center transition-colors ${phoneDay === i ? "border-gold bg-gold text-night" : "border-gold/30 text-ivory/80"}`}
+            >
+              <span className="block text-[0.6rem] font-bold uppercase tracking-[0.18em]">{d.weekday.slice(0, 3)}</span>
+              <span className="block font-display text-lg leading-tight">{d.date.split(" ")[1]} Dec</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-4 lg:mt-16 lg:min-h-[640px] lg:flex-row lg:items-stretch">
           {site.programme.map((d, i) => {
             const t = tones[i % tones.length];
             const isActive = active === i;
@@ -43,7 +65,7 @@ export default function Programme() {
                 tabIndex={0}
                 aria-labelledby={`day-${d.day}`}
                 transition={{ layout: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } }}
-                className={`@container relative isolate flex min-h-[520px] flex-col overflow-hidden p-7 outline-none md:p-10 lg:min-h-0 ${t.bg} ${t.text} ${isActive ? "lg:flex-[1.7]" : "lg:flex-1"}`}
+                className={`@container relative isolate flex-col overflow-hidden p-6 outline-none md:p-10 lg:flex lg:min-h-0 ${phoneDay === i ? "flex" : "hidden"} ${t.bg} ${t.text} ${isActive ? "lg:flex-[1.7]" : "lg:flex-1"}`}
                 style={{ boxShadow: `inset 0 0 120px ${t.glow}` }}
               >
                 <div className="adire pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" />
@@ -52,22 +74,22 @@ export default function Programme() {
                   <span className="eyebrow opacity-60">{d.weekday}</span>
                 </div>
 
-                <span aria-hidden className={`pointer-events-none absolute -right-4 top-10 font-display text-[13rem] leading-none opacity-[0.09] md:text-[17rem]`}>{d.day}</span>
+                <span aria-hidden className={`pointer-events-none absolute -right-4 top-10 font-display text-[9rem] leading-none opacity-[0.09] md:text-[17rem]`}>{d.day}</span>
 
-                <div className="mt-auto">
+                <div className="mt-10 lg:mt-auto">
                   <p className={`font-serif text-xl italic ${t.accent}`}>{d.date}</p>
                   <h3 id={`day-${d.day}`} className="mt-2 font-display text-[clamp(1.8rem,11.5cqw,3.8rem)] uppercase leading-[0.95] tracking-[-0.02em]">{d.name}</h3>
                   <p className="mt-3 font-serif text-xl italic opacity-80">{d.line}</p>
 
                   <div className={`mt-8 border-t pt-6 ${t.line}`}>
                     {d.items.length > 0 ? (
-                      <ul className="space-y-3">
+                      <ul className="space-y-4 sm:space-y-3">
                         {d.items.map((it, k) => (
-                          <li key={k} className="flex gap-4">
-                            {it.time && <span className={`w-20 shrink-0 font-display ${t.accent}`}>{it.time}</span>}
+                          <li key={k} className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
+                            {it.time && <span className={`shrink-0 font-display text-sm sm:w-20 sm:text-base ${t.accent}`}>{it.time}</span>}
                             <span>
                               <span className="font-semibold">{it.title}</span>
-                              {it.kind && <span className="eyebrow ml-3 opacity-60">{it.kind}</span>}
+                              {it.kind && <span className="eyebrow block opacity-60 sm:ml-3 sm:inline">{it.kind}</span>}
                               {it.note && <span className="block text-sm opacity-70">{it.note}</span>}
                             </span>
                           </li>

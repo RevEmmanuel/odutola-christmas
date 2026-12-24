@@ -40,7 +40,7 @@ export default function Memories() {
   const allPlaceholders = realPhotos.length === 0;
 
   return (
-    <section id="memories" className="paper relative overflow-hidden py-24 md:py-36" aria-labelledby="memories-title">
+    <section id="memories" className="paper relative overflow-hidden py-16 md:py-36" aria-labelledby="memories-title">
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">

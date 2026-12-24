@@ -5,12 +5,15 @@ import Image from "next/image";
 import { useRef } from "react";
 import { site } from "@/config/site";
 import Countdown from "./Countdown";
+import { useNow } from "@/lib/time";
 import { EyeOutline, Ornament, Reveal, RopeRule, SectionMark, SplitHeadline } from "./primitives";
 
 /* ---------------------------------------------------------------- Countdown */
 export function CountdownSection() {
+  const now = useNow(60_000);
+  if (now !== null && now >= new Date(site.event.start).getTime()) return null;
   return (
-    <section id="countdown" className="grain relative overflow-hidden border-y border-gold/15 bg-night-2 py-24 md:py-32" aria-labelledby="countdown-title">
+    <section id="countdown" className="grain relative overflow-hidden border-y border-gold/15 bg-night-2 py-16 md:py-32" aria-labelledby="countdown-title">
       <EyeOutline className="pointer-events-none absolute left-1/2 top-1/2 w-[130%] max-w-none -translate-x-1/2 -translate-y-1/2 text-gold/10 md:w-[90%]" />
       <div className="relative mx-auto max-w-6xl px-5 text-center">
         <Reveal><p className="eyebrow text-gold">The Countdown</p></Reveal>
@@ -33,7 +36,7 @@ const emotions = ["Family", "Celebration", "Legacy", "Nostalgia", "Anticipation"
 export function About() {
   return (
     <section id="celebration" className="paper relative overflow-hidden" aria-labelledby="about-title">
-      <div className="mx-auto grid max-w-[1600px] gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[1600px] gap-14 px-5 py-16 md:px-10 md:py-36 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <SectionMark n="01" label="The Celebration" tone="ink" />
           <SplitHeadline
@@ -61,7 +64,7 @@ export function About() {
 
         <div className="flex flex-col justify-end lg:col-span-5">
           <Reveal>
-            <p className="font-serif text-2xl leading-snug text-ink md:text-[1.7rem]">
+            <p className="font-serif text-xl leading-snug text-ink sm:text-2xl md:text-[1.7rem]">
               <span className="float-left mr-3 mt-1 font-display text-[4.6rem] leading-[0.8] text-burgundy">E</span>
               very year, we create moments that remind us of what truly matters. The laughter, the conversations, the familiar faces, the shared meals, the stories and the memories that bring us closer.
             </p>

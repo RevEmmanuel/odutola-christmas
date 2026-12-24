@@ -10,6 +10,7 @@ import Nav from "@/components/Nav";
 import NowNext from "@/components/NowNext";
 import DayGreeting from "@/components/DayGreeting";
 import Snow from "@/components/Snow";
+import NowBar from "@/components/NowBar";
 import Programme from "@/components/Programme";
 import Rsvp from "@/components/Rsvp";
 import { About, CountdownSection, Motto } from "@/components/Story";
@@ -35,6 +36,7 @@ export default function Home() {
         <Footer />
         <FloatingRsvp />
         <MusicToggle />
+        <NowBar />
         <Snow />
         <DayGreeting />
       </IntroProvider>

@@ -11,7 +11,7 @@ export default function Feast() {
   const half = Math.ceil(cats.length / 2);
 
   return (
-    <section id="menu" className="grain relative overflow-hidden bg-night py-24 md:py-36" aria-labelledby="menu-title">
+    <section id="menu" className="grain relative overflow-hidden bg-night py-16 md:py-36" aria-labelledby="menu-title">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(14,69,53,.5),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(106,21,40,.4),transparent_55%)]" />
       <div className="relative mx-auto grid max-w-[1600px] gap-14 px-5 md:px-10 lg:grid-cols-12">
         <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
@@ -29,7 +29,7 @@ export default function Feast() {
         <Reveal className="lg:col-span-8" y={50}>
           {/* The card */}
           <div className="relative bg-ivory p-2 text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)] md:p-3">
-            <div className="relative border border-gold-deep/50 p-7 md:p-14">
+            <div className="relative border border-gold-deep/50 px-5 py-8 md:p-14">
               <div className="pointer-events-none absolute inset-2 border border-gold-deep/25" />
               <header className="relative text-center">
                 <Image src="/brand/crest-400.webp" alt="" width={400} height={401} className="mx-auto h-auto w-16 rounded-full bg-night p-1.5" />
@@ -53,10 +53,10 @@ export default function Feast() {
                             {c.items.map((it) => (
                               <li key={it.name}>
                                 <div className="flex items-baseline gap-2">
-                                  <span className="font-serif text-xl font-semibold">{it.name}</span>
+                                  <span className="font-serif text-lg font-semibold sm:text-xl">{it.name}</span>
                                   {it.tag && <span className="eyebrow text-[0.55rem] text-gold-deep">{it.tag}</span>}
                                 </div>
-                                {it.description && <p className="text-sm text-ink/65">{it.description}</p>}
+                                {it.description && <p className="text-sm leading-relaxed text-ink/65">{it.description}</p>}
                               </li>
                             ))}
                           </ul>

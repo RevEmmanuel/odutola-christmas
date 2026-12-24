@@ -97,8 +97,8 @@ export default function Hero() {
       <motion.div {...fadeIn(1.3)} className="relative mx-auto w-full max-w-[1600px] px-5 pb-8 md:px-10 md:pb-10">
         <div className="hairline mb-6" />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-3">
-            <RsvpButton closedFallback={<a href="#rsvp" className="btn-gold">Event Information</a>} />
+          <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap [&>*]:w-full [&>*]:justify-center sm:[&>*]:w-auto">
+            <RsvpButton closedFallback={<a href="#now" className="btn-gold">What&apos;s On Now</a>} />
             <a href="#memories" className="btn-ghost">Explore Our Memories</a>
           </div>
           <div className="flex items-center gap-6">

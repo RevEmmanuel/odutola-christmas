@@ -15,7 +15,7 @@ const rings = [
 export default function Family() {
   const [active, setActive] = useState(1);
   return (
-    <section id="family" className="paper relative overflow-hidden py-24 md:py-36" aria-labelledby="family-title">
+    <section id="family" className="paper relative overflow-hidden py-16 md:py-36" aria-labelledby="family-title">
       <div className="mx-auto grid max-w-[1600px] items-center gap-16 px-5 md:px-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <SectionMark n="06" label="One Family · One Legacy" tone="ink" />

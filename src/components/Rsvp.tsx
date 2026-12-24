@@ -17,7 +17,7 @@ export default function Rsvp() {
   const contact = [info.contactName, info.contactPhone, info.contactEmail].filter(Boolean).join(" · ");
 
   return (
-    <section id="rsvp" className="grain relative isolate overflow-hidden bg-emerald py-24 md:py-36" aria-labelledby="rsvp-title">
+    <section id="rsvp" className="grain relative isolate overflow-hidden bg-emerald py-16 md:py-36" aria-labelledby="rsvp-title">
       <div className="adire pointer-events-none absolute inset-0 -z-10 opacity-[0.07]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_30%,rgba(234,208,143,.18),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(10,18,15,.7),transparent_60%)]" />
       <EyeOutline className="pointer-events-none absolute -right-[20%] top-1/2 -z-10 w-[90%] -translate-y-1/2 text-gold/15" />
